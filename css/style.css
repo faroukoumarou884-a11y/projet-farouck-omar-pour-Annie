@@ -1,0 +1,141 @@
+:root {
+    --total: 40;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+  }
+
+  .page {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .message-card {
+    position: absolute;
+    left: 5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(360px, 32vw);
+    padding: 28px;
+    border: 1px solid rgba(255, 142, 192, .45);
+    border-radius: 24px;
+    background: rgba(18, 8, 18, .78);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(255, 46, 120, .25);
+    z-index: 10;
+    text-align: center;
+  }
+
+  .badge {
+    color: #ffd1e3;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .message-card h1 {
+    margin: 0 0 16px;
+    color: #ff8ec0;
+    font-size: clamp(24px, 3vw, 38px);
+    text-shadow: 0 0 12px #ff2e78, 0 0 28px #ff2e78;
+  }
+
+  .friend-message {
+    margin: 0;
+    color: #fff0f7;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .signature {
+    margin-top: 18px;
+    color: #ff9fc9;
+    font-size: 14px;
+  }
+
+  .ui {
+    position: relative;
+    width: 800px;
+    height: 800px;
+    max-width: 95vw;
+    max-height: 95vh;
+  }
+  .love {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: rotate(calc(360deg / var(--total) * var(--i)));
+    animation: pulse 3s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.03s);
+  }
+  .love_vertical {
+    width: 0;
+    height: 0;
+    transform-origin: top center;
+    animation: dive 3s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.03s);
+  }
+  .love_word {
+    position: absolute;
+    white-space: nowrap;
+    color: #ff8ec0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow:
+      0 0 6px #ffffff,
+      0 0 14px #ff6fa5,
+      0 0 26px #ff2e78,
+      0 0 42px #ff2e78,
+      0 0 60px #ff2e78;
+    writing-mode: vertical-rl;
+    opacity: 1;
+  }
+
+  /* heart parametric path via keyframes on the vertical arm length/rotation */
+  @keyframes dive {
+    0%   { transform: rotate(0deg) translateY(0); }
+    50%  { transform: rotate(0deg) translateY(140px); }
+    100% { transform: rotate(0deg) translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.4); }
+  }
+
+  @media (max-width: 800px) {
+    .page {
+      align-items: flex-end;
+      padding-bottom: 25px;
+    }
+    .message-card {
+      left: 50%;
+      top: auto;
+      bottom: 25px;
+      transform: translateX(-50%);
+      width: min(88vw, 390px);
+      padding: 20px;
+      background: rgba(18, 8, 18, .88);
+    }
+    .message-card h1 { font-size: 27px; }
+    .friend-message { font-size: 13px; line-height: 1.5; }
+    .ui {
+      top: -7vh;
+      transform: scale(.62);
+    }
+  }
